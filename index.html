@@ -1,79 +1,74 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="claude:search" content="Calculadora local de planes que pagan USDT diarios. Proyecta ganancias, convierte a pesos dominicanos, compara planes, calcula upgrades y avisa los últimos días. Tema verde espacial y negro; los datos quedan en el navegador.">
-<title>USDT Plan Tracker</title>
+<meta name="claude:search" content="Calculadora local de planes que pagan USDT diarios. Proyecta ganancias, convierte a tu moneda, compara planes, calcula upgrades y avisa los últimos días. Tema verde espacial y negro; los datos quedan en el navegador.">
+<title>MoonTracker</title>
 <style>
-:root{--bg:#05070A;--card:#0B1210;--bd:#12301F;--ac:#00FF9C;--g2:#10B981;--dp:#064E3B;--tx:#E6FFF3;--t2:#7FA595;--am:#FBBF24;--rd:#F87171}
+/* Paleta inspirada en MoonCaptcha: verde muy oscuro, tarjetas lisas, acento menta, números blancos */
+:root{--bg:#121816;--card:#1B2321;--bd:#2A3632;--tx:#F2F5F4;--t2:#A3B1AB;--mint:#9AE6C0;--ink:#0F2A1F;--bt:#222B29;--pl:#24493A;--nv:#1F4433;--hero:linear-gradient(160deg,#1F3A2F,#1A2320 70%);--hb:#2E4A3E;--trk:#2A3632;--am:#FBBF24;--rd:#F87171;--amb:#3A2D0A}
+html.lt{--bg:#F4F7F5;--card:#FFFFFF;--bd:#D5E3DC;--tx:#0F1F19;--t2:#4B635A;--mint:#047857;--ink:#FFFFFF;--bt:#FFFFFF;--pl:#D1FAE5;--nv:#D1FAE5;--hero:linear-gradient(160deg,#D1FAE5,#fff 70%);--hb:#A7DCC3;--trk:#DCEBE4;--am:#B45309;--rd:#B91C1C;--amb:#FEF3C7}
 *{box-sizing:border-box}
-body{margin:0;color:var(--tx);font:16px/1.45 "Space Grotesk","Segoe UI",system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(1px 1px at 20px 30px,#E6FFF3aa,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#00FF9C99,transparent),radial-gradient(1px 1px at 70px 150px,#E6FFF366,transparent);background-size:190px 190px}
+body{margin:0;color:var(--tx);background:var(--bg);font:16px/1.45 "Space Grotesk","Segoe UI",system-ui,sans-serif}
 main,header,footer{max-width:760px;margin:auto;padding:12px 14px}
-h1{font-size:1.3rem;margin:0;letter-spacing:.04em;color:var(--ac);text-shadow:0 0 12px #00ff9c66}
-h2{font-size:1.05rem;margin:0 0 8px}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:auto;padding:0 14px 4px}
-nav button{flex:none}
+h1{font-size:1.3rem;margin:0;font-weight:800}
+h2{font-size:1.1rem;margin:0 0 8px}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:auto;padding:0 14px 8px;margin-bottom:6px;border-bottom:1px solid var(--bd)}
+nav button{flex:none;border:0;background:transparent;color:var(--t2)}
+nav button.on{background:var(--nv);color:var(--mint);font-weight:700}
+@media(max-width:420px){nav button{padding:8px 7px;font-size:.9rem}}
 button,select,input{font:inherit}
-button{background:transparent;color:var(--ac);border:1px solid var(--g2);border-radius:8px;padding:8px 12px;cursor:pointer;margin:2px 0}
-button.p,nav button.on{background:var(--ac);color:#05070A;border-color:var(--ac);box-shadow:0 0 14px #00ff9c55;font-weight:700}
-button.d{color:var(--rd);border-color:var(--rd)}
+button{background:var(--bt);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:9px 14px;cursor:pointer;margin:2px 0;font-weight:600}
+button.p{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:700}
+button.d{color:var(--rd);border-color:var(--rd);background:transparent}
 button:disabled{opacity:.4}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:0 0 12px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.c,.pc{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin:0 0 12px}
+.pc{padding:16px;margin:0}
+.pc.cur{border-color:var(--mint)}
+.cc{background:var(--hero);border:1px solid var(--hb);border-radius:20px;padding:20px;margin:0 0 12px}
 label{display:block;font-size:.85rem;color:var(--t2);margin:6px 0}
-input,select{width:100%;margin-top:3px;padding:9px;background:#05070A;color:var(--tx);border:1px solid var(--bd);border-radius:8px}
+input,select{width:100%;margin-top:3px;padding:10px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px}
 input[type=checkbox]{width:auto;margin-right:6px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.n{font-family:"Orbitron",ui-monospace,Consolas,monospace}
-.big{font-size:1.7rem;color:var(--ac);text-shadow:0 0 14px #00ff9c66}
+.n{font-weight:700;font-variant-numeric:tabular-nums}
+.big{font-size:1.9rem;font-weight:700;color:var(--tx)}
+/* La conversión a tu moneda va debajo y en pequeño, como el monto en la plataforma */
+.big small:not(.u){display:block;font-size:.45em;font-weight:400}
+.pr{font-size:2rem;font-weight:700;margin:6px 0}
+.pnm{font-size:2rem;font-weight:800;line-height:1.1}
+.u{font-size:.7em;color:var(--t2);font-weight:400}
 small,.m{color:var(--t2)}
 .w{border-color:var(--am);color:var(--am)}.e{border-color:var(--rd);color:var(--rd)}
-table{border-collapse:collapse;width:100%;font-size:.85rem}
-th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-.x{overflow-x:auto}
-.orb{height:10px;border-radius:9px;background:var(--dp);margin:10px 8px 6px 0}
-.orb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g2),var(--ac));box-shadow:0 0 12px var(--ac);position:relative}
-.orb i::after{content:"";position:absolute;right:-6px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac)}
-.bar{height:8px;background:linear-gradient(90deg,var(--g2),var(--ac));border-radius:6px;box-shadow:0 0 8px #00ff9c55;margin:3px 0 10px}
-#tt{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--dp);padding:10px 16px;border-radius:8px;display:none;max-width:90%}
-@media(prefers-reduced-motion:no-preference){.orb i::after{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 24px var(--ac)}}}
-
-:root{--card:#0E1613;--bd:#1A2E25;--mint:#9BE8C0}
-.c{border-radius:18px;padding:18px}
-nav{border-bottom:1px solid var(--bd);padding-bottom:8px;margin-bottom:6px}
-nav button{border:0;border-radius:12px;color:var(--t2)}
-nav button.on{background:var(--mint);color:#05070A;box-shadow:none}
-button.p{background:var(--mint);border-color:var(--mint);color:#05070A;box-shadow:0 0 16px #9be8c044}
-.u{font-size:.7em;color:var(--t2);font-weight:400}
+.am{color:var(--am)}.pos{color:var(--mint)}
+.orb{height:10px;border-radius:9px;background:var(--trk);margin:10px 8px 6px 0}
+.orb i{display:block;height:100%;border-radius:9px;background:var(--mint)}
+.cc .orb{height:12px}
+.tl{position:relative}.mk{position:absolute;top:-3px;width:4px;height:18px;border-radius:2px;background:var(--am)}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:12px}
-.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px}
-.pc.cur{border-color:var(--g2);box-shadow:0 0 18px #10b98133}
-.pr{font-size:2rem;font-weight:700;margin:6px 0}
 .rw{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
-.ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--dp);display:grid;place-items:center;color:var(--ac)}
-.pill{margin-left:auto;background:#12301F;color:var(--mint);border-radius:99px;padding:3px 12px;font-size:.8rem;white-space:nowrap}
-.pill.pn{background:#3a2d0a;color:var(--am)}
+.rw+details summary{font-size:.85rem;padding:2px 0 8px 54px}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--pl);display:grid;place-items:center;color:var(--mint)}
+.pill{margin-left:auto;background:var(--pl);color:var(--mint);border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.pill.pn,.st.w{background:var(--amb);color:var(--am)}
+.st{border-radius:14px;padding:10px 12px;margin:12px 0 4px;background:var(--pl);color:var(--mint)}
 details summary{cursor:pointer;color:var(--t2);padding:6px 0}
-.cc{background:linear-gradient(135deg,#064E3B,#0B1210 75%);border:1px solid var(--g2);border-radius:20px;padding:20px;margin:0 0 12px;box-shadow:0 0 24px #10b98122}
-.tl{position:relative}.mk{position:absolute;top:7px;width:4px;height:16px;border-radius:2px;background:var(--am);box-shadow:0 0 8px var(--am)}
-.am{color:var(--am)}.cb{margin:8px 0;line-height:1.7}
-/* Tarjeta del plan actual, meta y lista de movimientos */
 .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pnm{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:.02em;color:var(--tx);text-shadow:0 0 18px #00ff9c44}
-.sep{border-top:1px solid #10b98144;margin:14px 0}
-.cc .orb{height:14px}.cc .mk{top:-3px;height:20px}
+.sep{border-top:1px solid var(--bd);margin:14px 0}
+.cb{margin:8px 0;line-height:1.7}
 .row{display:flex;gap:8px;margin-top:8px}.row button{flex:1;padding:12px}
-.st{border-radius:12px;padding:10px 12px;margin:12px 0 4px;background:#12301F;color:var(--mint)}.st.w{background:#3a2d0a;color:var(--am)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.chips button{border-radius:99px;padding:4px 12px;font-size:.85rem}.chips button.on{background:var(--mint);border-color:var(--mint);color:#05070A}
-.f1{flex:1;min-width:0}.pos{color:var(--ac)}.rw+details summary{font-size:.85rem;padding:2px 0 8px 54px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.chips button{border-radius:99px;padding:4px 12px;font-size:.85rem}.chips button.on{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.gd{padding-left:20px;margin:0}.gd li{margin:0 0 10px}
+.f1{flex:1;min-width:0}
+#thb{flex:none;border-radius:99px}
+#tt{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--pl);color:var(--tx);padding:10px 16px;border-radius:12px;display:none;max-width:90%}
 </style></head><body>
-<header><h1>USDT Plan Tracker</h1><small>Tus datos se quedan en este dispositivo.</small></header>
+<header class="hd"><div class="f1"><h1>MoonTracker</h1><small>Tus datos se quedan en este dispositivo.</small></div><button id="thb" data-a="theme"></button></header>
 <nav id="nv"></nav><main id="ap"></main>
-<footer><small>Esta app es una calculadora; no verifica ni garantiza los pagos de ninguna plataforma. Las proyecciones son estimaciones.</small></footer>
+<footer><small>Esta app es una calculadora; no verifica ni garantiza los pagos de ninguna plataforma. Las proyecciones son estimaciones.</small><br><small>Hecha por <b>YLN003</b></small></footer>
 <div id="tt" role="status"></div>
 <noscript>Esta app necesita JavaScript.</noscript>
 <script>
 // ===== Utilidades (el dinero se redondea a 8 decimales internos y a 2 solo al mostrar) =====
-const K='usdtTracker',$=i=>document.getElementById(i);
+const LINK='https://yln30.github.io/MoonTracker/',K='usdtTracker',$=i=>document.getElementById(i);
 const today=()=>new Date().toLocaleDateString('sv');
 const dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const addD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv')};
@@ -84,10 +79,10 @@ const N=v=>{let s=String(v??'').trim().replace(/\s/g,'');if(!s)return 0;
  else if(/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,''); // 1,000 → 1000
  else s=s.replace(',','.');                                 // 12,49 → 12.49
  return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
-// Orden por precio; los planes sin precio van al final
-const byPrice=(a,b)=>(a.price||1e9)-(b.price||1e9);
 const R=x=>Math.round(x*1e8)/1e8;
 const f=n=>n.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Precio de plan: sin decimales si es entero (350, no 350.00)
+const fP=n=>Number.isInteger(n)?n.toLocaleString('es-DO'):f(n);
 const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es-DO',{day:'numeric',month:'short',year:'numeric'}):'—';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -95,11 +90,15 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 // fx.cur: moneda local que eligió la persona (código libre: DOP, MXN, EUR…); 'USDT' = no usa otra moneda
 // Catálogo de MoonCaptcha incluido en la página: cada usuario nuevo empieza con él y puede editarlo
 const CAT=[['Mini',30,.86],['Starter',60,1.71],['Comet',90,2.57],['Orbit',120,3.43],['Pulsar',180,5.14],['Nova',240,6.86],['Aurora',350,10],['Lunar Pro',480,13.71],['Eclipse',960,27.43],['Galaxy',1800,51.43],['Quasar',2600,74.29],['Supernova',4800,137.14],['Titan',8000,228.57],['Zenith',10000,285.71]];
-const catPlans=()=>CAT.map(([name,price,daily])=>({id:uid(),name,price,daily,days:180}));
-const def=()=>({v:2,fx:{rate:0,date:'',cur:''},plans:catPlans(),act:{pid:'',name:'',price:0,daily:0,left:0,at:today()},wal:{amt:0,date:today()},tx:[],set:{thr:7,cred:false,fxd:7,goal:'',est:0,inv0:0},bk:'',done:false,nt:''});
+// El catálogo se lee siempre de la página: nadie puede editarlo, solo sus propios datos. Ids fijos por nombre.
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const catPlans=()=>CAT.map(([name,price,daily])=>({id:slug(name),name,price,daily,days:180}));
+const def=()=>({v:3,fx:{rate:0,date:'',cur:''},plans:catPlans(),act:{pid:'',name:'',price:0,daily:0,left:0,at:today()},wal:{amt:0,date:today()},tx:[],set:{thr:7,cred:false,fxd:7,goal:'',est:0,inv0:0,bkOff:false,th:''},bk:'',done:false,nt:''});
 function migrate(s){const d=def(),v=s.v||1;s={...d,...s,set:{...d.set,...s.set},fx:{...d.fx,...s.fx},act:{...d.act,...s.act},wal:{...d.wal,...s.wal}};
  if(v<2&&!s.fx.cur&&s.fx.rate>0)s.fx.cur='DOP'; // v1 solo convertía a pesos dominicanos
- s.v=2;return s}
+ // v3: los planes ya no se guardan editables; el plan elegido y la meta pasan al id fijo del catálogo (por nombre)
+ if(v<3){const id=x=>{const p=(s.plans||[]).find(q=>q.id===x),c=p&&CAT.find(([n])=>n===p.name);return c?slug(c[0]):''};s.act.pid=id(s.act.pid);s.set.goal=id(s.set.goal)}
+ s.plans=catPlans();s.v=3;return s}
 function load(){try{const s=JSON.parse(localStorage.getItem(K));return s?migrate(s):def()}catch(e){return def()}}
 let S=load();
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('No se pudo guardar en este navegador')}}
@@ -117,7 +116,7 @@ const balExp=()=>{const b=bal();return b===null?null:R(b+S.act.daily*left())};
 const M=n=>`<b class="n">${f(n)}</b> <small class="u">USDT</small>`+(S.fx.rate>0&&S.fx.cur!=='USDT'?`<small> ≈ ${f(n*S.fx.rate)} ${esc(S.fx.cur)}</small>`:'');
 function remind(){const l=left(),a=S.act,sb=balExp(),nx=nextP(),nm=a.name||'tu plan';
  let t=`Te quedan ${l} ${l==1?'día':'días'}. En esos ${l} ${l==1?'día':'días'} generarás ${f(R(a.daily*l))} USDT.`;
- if(sb!==null){t+=` Saldo proyectado al vencer: ${f(sb)} USDT. Para renovar ${nm} te faltan ${f(Math.max(0,R(a.price-sb-(S.set.cred?a.price:0))))} USDT`;
+ if(sb!==null){t+=` Saldo proyectado al vencer: ${f(sb)} USDT. Para renovar ${nm} te faltan ${f(Math.max(0,R(a.price-sb)))} USDT`;
   if(nx)t+=`; para pasar a ${nx.name} te faltan ${f(Math.max(0,R(nx.price-a.price-sb)))} USDT`;t+='.'}return t}
 // ===== Formularios =====
 const base=p=>p.startsWith('U.')?[U,p.slice(2)]:[S,p];
@@ -126,19 +125,18 @@ function put(p,v){const[b,q]=base(p),k=q.split('.'),l=k.pop();k.reduce((o,x)=>o[
 const I=(p,l,t='n',x='')=>{let v=get(p);if(v===0||v==null)v='';return `<label>${l}<input data-p="${p}" data-t="${t}" ${t==='n'?'inputmode="decimal" placeholder="0"':'type="'+t+'"'} value="${esc(v)}" ${x}></label>`};
 const O=(p,l,o)=>`<label>${l}<select data-p="${p}">${o.map(([v,t])=>`<option value="${v}" ${get(p)==v?'selected':''}>${t}</option>`).join('')}</select></label>`;
 let U={tab:0,step:0,all:false,op:{}};
-const T=['Mi plan','Retiros','Planes','Ajustes'];
+const T=['Mi plan','Retiros','Planes','Ajustes','Ayuda'];
 const fxF=()=>`<p class="m">Para ver tus montos también en tu moneda (pesos, euros…). Si no lo necesitas, déjalo vacío.</p><div class="g">${I('fx.cur','Tu moneda (ej. DOP, MXN, EUR)','text','maxlength="5" autocapitalize="characters"')}${I('fx.rate',`¿Cuánto vale 1 USDT en ${S.fx.cur&&S.fx.cur!=='USDT'?esc(S.fx.cur):'tu moneda'}?`)}</div>${I('fx.date','Fecha de ese precio','date')}`;
-// Asistente: lista compacta si los planes ya están completos (por ejemplo, cargados de un archivo compartido)
-const plansW=()=>S.plans.length&&S.plans.every(p=>p.name&&p.price>0)?`<p class="m">Tienes ${S.plans.length} ${S.plans.length==1?'plan cargado':'planes cargados'}. Puedes cambiarlos cuando quieras en la pestaña Planes.</p><div class="cb">${S.plans.map(p=>`<div>${esc(p.name)} · <b class="n">${f(p.price)}</b> <small class="u">USDT</small> · ${f(p.daily)} por día</div>`).join('')}</div><button data-a="addPlan">+ Agregar plan</button>`:`<p class="m">Carga los planes de tu plataforma o agrégalos a mano.</p>`+plansF();
-const plansF=()=>S.plans.map((p,i)=>`<div class="c">${I(`plans.${i}.name`,'Nombre del plan','text')}<div class="g">${I(`plans.${i}.price`,'Precio (USDT)')}${I(`plans.${i}.daily`,'Ganancia diaria (USDT)')}${I(`plans.${i}.days`,'Duración (días)','n','data-i="1"')}</div><button class="d" data-a="delPlan" data-v="${i}">Eliminar plan</button></div>`).join('')+`<button data-a="addPlan">+ Agregar plan</button> <button data-a="cat">Cargar planes de MoonCaptcha</button> <button data-a="demo">Datos de ejemplo</button>`;
+// Asistente: elegir el plan tocando su tarjeta, como en la pestaña Planes
+const pickW=()=>`<div class="pg">${S.plans.map((p,i)=>{const on=p.id===S.act.pid;return `<div class="pc ${on?'cur':''}"><b>${esc(p.name)||'(sin nombre)'}</b>${on?' <span class="pill">Elegido</span>':''}<div class="pr n">${p.price>0?fP(p.price):'—'} <small class="u">USDT</small></div><small>${p.days} días · ${f(p.daily)} USDT por día</small><div><button class="${on?'p':''}" data-a="pick" data-v="${i}">${on?'✓ Este es mi plan':'Este es mi plan'}</button></div></div>`}).join('')}</div>`;
 const actF=()=>`<label>Plan activo<select data-p="act.pid"><option value="">— elige un plan —</option>${S.plans.map(p=>`<option value="${p.id}" ${p.id===S.act.pid?'selected':''}>${esc(p.name)||'(sin nombre)'} · ${f(p.price)} USDT</option>`).join('')}</select></label><div class="g">${I('act.price','Precio del plan activo (USDT)')}${I('act.daily','Tu ganancia diaria (USDT)')}${I('act.left','Días restantes hoy','n','data-i="1"')}</div>`;
 const walF=()=>`<div class="g">${I('wal.amt','Saldo en la billetera (USDT)')}${I('wal.date','…registrado en la fecha','date')}</div>`;
 const msg=()=>`<div class="c"><h2>Falta tu plan activo</h2><p class="m">Completa el asistente para ver proyecciones.</p><button class="p" data-a="wiz">Abrir asistente</button></div>`;
 const ok=()=>S.act.daily>0;
 // ===== Vistas =====
-function wiz(){const s=U.step,ti=['Tu moneda','Los planes de tu plataforma','¿Qué plan tienes?','Tu saldo de hoy'];
- return `<div class="c"><small>Paso ${s+1} de 4 · puedes saltar pasos y cambiar todo luego en Ajustes</small><h2>${ti[s]}</h2>${s==0?`<p>Bienvenido. Esta app calcula cuánto ganarás con tu plan y cuándo ahorrar para renovarlo. Todo se guarda solo en este dispositivo.</p><div class="sep"></div>`:''}${s==2?'<p class="m">Elige tu plan y escribe cuántos días le quedan (lo ves en la plataforma).</p>':''}${s==3?'<p class="m">Escribe el saldo que tienes hoy en la plataforma.</p>':''}${[fxF,plansW,actF,walF][s]()}</div><button data-a="back" ${s?'':'disabled'}>Atrás</button> <button class="p" data-a="next">${s==3?'Terminar':'Siguiente'}</button> <button data-a="skip">Saltar asistente</button>`}
-function gi(tg,est){const a=S.act,isR=!tg||tg.id===a.pid||tg.price<=a.price,cost=tg?tg.price:a.price,cr=isR?(S.set.cred?a.price:0):a.price;return{cost,cr,tot:est>0?est:Math.max(0,R(cost-cr))}}
+function wiz(){const s=U.step,ti=['Tu moneda','¿Qué plan tienes?','Ajusta tu plan','Tu saldo de hoy'];
+ return `<div class="c"><small>Paso ${s+1} de 4 · puedes saltar pasos y cambiar todo luego en Ajustes</small><h2>${ti[s]}</h2>${s==0?`<p>Bienvenido. Esta app calcula cuánto ganarás con tu plan y cuándo ahorrar para renovarlo. Todo se guarda solo en este dispositivo.</p><div class="sep"></div>`:''}${s==1?'<p class="m">Toca el plan que compraste en la plataforma.</p>':''}${s==2?'<p class="m">Revisa tu plan y escribe cuántos días le quedan (lo ves en la plataforma). Si tu ganancia diaria es otra, cámbiala aquí.</p>':''}${s==3?'<p class="m">Escribe el saldo que tienes hoy en la plataforma.</p>':''}${[fxF,pickW,actF,walF][s]()}</div><button data-a="back" ${s?'':'disabled'}>Atrás</button> <button class="p" data-a="next">${s==3?'Terminar':'Siguiente'}</button> <button data-a="skip">Saltar asistente</button>`}
+function gi(tg,est){const a=S.act,isR=!tg||tg.id===a.pid||tg.price<=a.price,cost=tg?tg.price:a.price,cr=isR?0:a.price;return{cost,cr,tot:est>0?est:Math.max(0,R(cost-cr))}}
 const tgt=()=>S.plans.find(p=>p.id===S.set.goal)||sameP();
 // El total manual (lo que muestra la plataforma) vale solo para el plan elegido en la Meta de ahorro
 const estFor=p=>{const t=tgt();return t&&p&&t.id===p.id?S.set.est:0};
@@ -149,11 +147,11 @@ function inicio(){if(!S.done)return wiz();if(!ok())return msg();
   if(S.fx.rate<=0)h+=`<div class="c w">¿Quieres ver tus montos también en tu moneda? Escríbela en Ajustes. <button data-a="nofx">No, solo USDT</button></div>`;
   else if(!S.fx.date)h+=`<div class="c w">El precio del USDT no tiene fecha. Escríbela en Ajustes para saber cuándo revisarlo.</div>`;
   else if(dd(S.fx.date,today())>S.set.fxd)h+=`<div class="c w">El precio del USDT en ${esc(S.fx.cur||'tu moneda')} tiene ${dd(S.fx.date,today())} días sin actualizarse. Revísalo en Ajustes.</div>`}
- if(!S.bk)h+=`<div class="c w">Aún no has guardado una copia de seguridad de tus datos. <button data-a="exp">Guardar copia</button></div>`;
- else if(dd(S.bk,today())>14)h+=`<div class="c w">Tu última copia de seguridad tiene ${dd(S.bk,today())} días. <button data-a="exp">Guardar copia</button></div>`;
+ // Sugerencia de una sola vez: desaparece al guardar la copia o al decir que no
+ if(!S.bk&&!S.set.bkOff)h+=`<div class="c"><small>Consejo</small><p class="m">Tus datos viven solo en este navegador: si lo borras o cambias de móvil, tendrás que configurar tu plan de nuevo. Si quieres, guarda una copia en un archivo para tenerlos aparte.</p><button data-a="exp">Guardar copia</button> <button data-a="bkno">No, gracias</button></div>`;
  if(l==0)h+=`<div class="c e"><h2>Tu plan venció</h2>Renuévalo o sube de plan en la pestaña Planes.</div>`;
  else if(g.tot>0&&si<=0&&fl>0)h+=`<div class="c w"><h2>Es momento de ahorrar</h2>Para ${esc(tg?tg.name:'tu próximo plan')} necesitas ${M(g.tot)} y tienes ${M(b0)}. Guarda lo que generas (${f(a.daily)} USDT por día) y no lo retires hasta juntar ${M(fl)}.</div>`;
- else if(l<=S.set.thr)h+=`<div class="c w"><h2>Últimos días de tu plan</h2>${remind()}<div><button data-a="ics">Agregar al calendario</button> <button data-a="notif">Activar avisos</button></div></div>`;
+ else if(l<=S.set.thr)h+=`<div class="c w"><h2>Últimos días de tu plan</h2>${remind()}<div><button data-a="notif">Activar avisos</button></div></div>`;
  const mk=g.tot>0&&fl>0&&l>0;
  h+=`<div class="cc"><div class="hd"><div><small>Mi plan actual</small><div class="pnm">${esc(a.name)||'Mi plan'}</div></div><span class="pill ${l>0?'':'pn'}">${l>0?`${l} ${l==1?'día':'días'} restantes`:'Vencido'}</span></div><small>${a.price>0?f(a.price)+' USDT · ':''}${f(a.daily)} USDT por día · ${dur} días</small>
  <div class="sep"></div><small>Generado hasta hoy</small><div class="big">${M(gh)}</div><small>de ${f(tp)} USDT que dará el plan · ${f(pr)}%</small><div class="tl"><div class="orb"><i style="width:${pr}%"></i></div>${mk?`<b class="mk" style="left:${spc}%" title="Ahorrar desde aquí"></b>`:''}</div><div class="g"><div><small>Día del plan</small><br><b class="n">${dur-l}</b> <small class="u">de ${dur}</small></div><div><small>Ahorrar desde</small><br><b class="n am">${mk?fd(sd):'—'}</b></div><div><small>Vence</small><br><b class="n">${fd(addD(today(),l))}</b></div></div>${mk?'<small><span class="am">▮</span> La marca ámbar es el día en que debes empezar a ahorrar.</small>':''}</div>`;
@@ -161,18 +159,17 @@ function inicio(){if(!S.done)return wiz();if(!ok())return msg();
  h+=`<div class="c"><h2>Mi saldo</h2><div class="big">${M(b0)}</div>${I('U.amt','Monto (USDT)')}<div class="row"><button class="p" data-a="add">+ Agregar</button><button data-a="out">− Retirar</button></div><details data-id="mine" ${U.op.mine?'open':''}><summary>Editar mi plan y saldo inicial</summary>${actF()}${walF()}</details></div>`;
  h+=`<div class="c"><h2>Meta de ahorro</h2>`+(g.cost>0?`<label>Quiero comprar<select data-p="set.goal">${ops.map(p=>`<option value="${p.id}" ${tg&&p.id===tg.id?'selected':''}>${esc(p.name)} · ${f(p.price)} USDT${p.id===a.pid?' (renovar)':''}</option>`).join('')}</select></label><small>${fl>0?'Te faltan':'Meta cubierta'}</small><div class="big">${fl>0?M(fl):'✓ '+M(g.tot)}</div><div class="orb"><i style="width:${g.tot>0?Math.min(100,b0/g.tot*100):100}%"></i></div><small>Tienes ${f(b0)} de ${f(g.tot)} USDT${g.tot>0?' · '+f(Math.min(100,b0/g.tot*100))+'%':''}</small>
  <div class="g" style="margin-top:10px"><div><small>Costo estimado</small><br>${M(g.tot)}</div><div><small>Tu saldo hoy</small><br>${M(b0)}</div><div><small>Días de ganancia que faltan</small><br><b class="n">${dn}</b> <small class="u">${dn==1?'día':'días'}</small></div></div>`
- +(g.tot===0?`<div class="st">Renovar no te cuesta nada porque en Ajustes marcaste que la plataforma te descuenta el precio de tu plan al renovarlo.</div>`
-  :fl<=0?`<div class="st">Ya tienes lo necesario para ${esc(tg?tg.name:a.name)}. Puedes comprarlo desde la pestaña Planes.</div>`
+ +(fl<=0?`<div class="st">Ya tienes lo necesario para ${esc(tg?tg.name:a.name)}. Puedes comprarlo desde la pestaña Planes.</div>`
   :dn>l?`<div class="st w">Con ${f(a.daily)} USDT por día no llegas antes del vencimiento: necesitas ${dn} días y quedan ${l}. Al vencer te faltarían ${f(R(fl-a.daily*l))} USDT.</div>`
   :si>0?`<div class="st">Generando ${f(a.daily)} USDT por día lo juntas en ${dn} días. Empieza a ahorrar el <b>${fd(sd)}</b> (en ${si} ${si==1?'día':'días'}) y desde ese día no retires.</div>`
-  :`<div class="st w">Empieza a ahorrar ya: necesitas ${dn} días de ganancia y quedan ${l}.</div>`)+`<details data-id="est" ${U.op.est?'open':''}><summary>La plataforma me muestra otro costo</summary>${I('set.est','Costo que muestra la plataforma al comprar (USDT, opcional)')}<small>Si lo escribes, la app usa ese número en vez de calcularlo.</small></details>`:`<p class="m">Elige tu plan en Planes y escribe su precio para calcular la meta.</p>`)+`</div><button class="p" data-a="exp">Guardar copia de seguridad</button>`;
+  :`<div class="st w">Empieza a ahorrar ya: necesitas ${dn} días de ganancia y quedan ${l}.</div>`)+`<details data-id="est" ${U.op.est?'open':''}><summary>La plataforma me muestra otro costo</summary>${I('set.est','Costo que muestra la plataforma al comprar (USDT, opcional)')}<small>Si lo escribes, la app usa ese número en vez de calcularlo.</small></details>`:`<p class="m">Elige tu plan en Planes y escribe su precio para calcular la meta.</p>`)+`</div>`;
  return h}
 function comp(){const a=S.act;if(!(a.price>0&&a.daily>0))return '';const dur=((sameP()||{}).days)||180,br=R(a.daily*dur),ne=R(br-a.price);
  return `<div class="c"><h2>Mi plan en números</h2><div class="g"><div><small>Pagas por el plan</small><br>${M(a.price)}</div><div><small>Te paga en total (${dur} días)</small><br>${M(br)}</div><div><small>Ganancia limpia</small><br>${M(ne)}<br><small>lo que te queda después de recuperar lo que pagaste</small></div><div><small>Recuperas lo que pagaste en</small><br><b class="n">${Math.ceil(a.price/a.daily)}</b> <small class="u">días</small></div></div>
  <p class="st">Cada día ganas el ${f(a.daily/a.price*100)}% de lo que pagaste. Al terminar, por cada 100 USDT que pagaste te llevas ${f(ne/a.price*100)} USDT de ganancia.</p></div>`}
 function planes(){const a=S.act,b=bal()||0;
  return comp()+`<div class="pg">`+S.plans.map((p,i)=>{const mine=p.id===a.pid,up=!mine&&a.price>0&&p.price>a.price,g=gi(p,estFor(p)),fm=Math.max(0,R(g.tot-b));
-  return `<div class="pc ${mine?'cur':''}"><b>${esc(p.name)||'(sin nombre)'}</b> ${mine?'<span class="pill">Mi plan</span>':''}<div class="pr n">${p.price>0?f(p.price):'—'} <small class="u">USDT</small></div><small>${p.days} días de acceso<br>Hasta ${f(p.daily)} USDT por día</small>${mine||up?`<div class="cb"><small>Costo estimado</small> <b class="n">${f(g.tot)}</b><br><small>Tu saldo</small> <b class="n">${f(b)}</b><br><small>Te faltan</small> <b class="n am">${f(fm)}</b></div>`:''}<div>${mine?`<button class="p" data-a="buy" data-v="${i}">Renovar este plan</button>`:up?`<button class="p" data-a="buy" data-v="${i}">Subir a este plan</button> <button data-a="mine" data-v="${i}">Ya lo compré</button>`:a.price>0?`<p class="m">Es más barato que tu plan: solo puedes renovar o subir.</p>`:`<button data-a="mine" data-v="${i}">Este es mi plan</button>`}</div><details data-id="p${p.id}" ${U.op['p'+p.id]?'open':''}><summary>Editar</summary>${I(`plans.${i}.name`,'Nombre','text')}${I(`plans.${i}.price`,'Precio (USDT)')}${I(`plans.${i}.daily`,'Ganancia diaria (USDT)')}${I(`plans.${i}.days`,'Duración (días)','n','data-i="1"')}<button class="d" data-a="delPlan" data-v="${i}">Eliminar</button></details></div>`}).join('')+`</div><p><button data-a="addPlan">+ Agregar plan</button> <button data-a="cat">Cargar planes de MoonCaptcha</button> <button data-a="demo">Datos de ejemplo</button></p>`}
+  return `<div class="pc ${mine?'cur':''}"><b>${esc(p.name)||'(sin nombre)'}</b> ${mine?'<span class="pill">Mi plan</span>':''}<div class="pr n">${p.price>0?fP(p.price):'—'} <small class="u">USDT</small></div><small>${p.days} días de acceso<br>Hasta ${f(p.daily)} USDT por día</small>${mine||up?`<div class="cb"><small>Costo estimado</small> <b class="n">${f(g.tot)}</b><br><small>Tu saldo</small> <b class="n">${f(b)}</b><br><small>Te faltan</small> <b class="n am">${f(fm)}</b></div>`:''}<div>${mine?`<button class="p" data-a="buy" data-v="${i}">Renovar este plan</button>`:up?`<button class="p" data-a="buy" data-v="${i}">Subir a este plan</button> <button data-a="mine" data-v="${i}">Ya lo compré</button>`:a.price>0?`<p class="m">Es más barato que tu plan: no conviene bajar.</p><button data-a="mine" data-v="${i}">Me equivoqué, este es mi plan</button>`:`<button data-a="mine" data-v="${i}">Este es mi plan</button>`}</div></div>`}).join('')+`</div>`}
 function hist(){const sm=fn=>R(S.tx.filter(fn).reduce((q,t)=>q+t.amt,0)),mo=today().slice(0,7),rt=sm(t=>t.type==='retiro'),pe=sm(t=>t.type==='retiro'&&t.st==='pend'),rm=sm(t=>t.type==='retiro'&&t.date.startsWith(mo)),b=bal()||0,nR=S.tx.filter(t=>t.type==='retiro').length,
  tn={retiro:'Retiro',compra:'Compra de plan',ajuste:'Ajuste de saldo',aporte:'Dinero agregado'},ic={retiro:'↑',compra:'★',ajuste:'±',aporte:'↓'},
  L=S.tx.map((t,i)=>({t,i})).filter(x=>!U.f||x.t.type===U.f).sort((x,y)=>y.t.date.localeCompare(x.t.date)||(y.t.ts||0)-(x.t.ts||0)),sh=U.all?L:L.slice(0,5),
@@ -185,15 +182,23 @@ function hist(){const sm=fn=>R(S.tx.filter(fn).reduce((q,t)=>q+t.amt,0)),mo=toda
  +(sh.map(({t,i})=>`<div class="rw"><span class="ic" aria-hidden="true">${ic[t.type]||'•'}</span><div class="f1">${amt(t)} <small class="u">USDT</small><br><small>${tn[t.type]||t.type} · ${fd(t.date)}${t.ref?' · #'+esc(t.ref):''}${t.note?' · '+esc(t.note):''}</small></div>${t.type==='retiro'?`<span class="pill ${t.st==='pend'?'pn':''}">${t.st==='pend'?'Pendiente':'Pagado'}</span>`:''}</div><details data-id="t${t.id}" ${U.op['t'+t.id]?'open':''}><summary>Editar</summary><div class="g">${I(`tx.${i}.date`,'Fecha','date')}${I(`tx.${i}.amt`,'Monto (USDT)','n',t.type==='ajuste'?'data-neg="1"':'')}</div>${t.type==='retiro'?I(`tx.${i}.ref`,'N.º de retiro','text')+O(`tx.${i}.st`,'Estado',[['paid','Pagado'],['pend','Pendiente']]):''}${I(`tx.${i}.note`,'Nota','text')}<button class="d" data-a="delTx" data-v="${i}">Eliminar</button></details>`).join('')||`<p class="m">${S.tx.length?'No hay movimientos de este tipo.':'Aún no hay movimientos. Se crean al agregar saldo, retirar o comprar un plan.'}</p>`)+(L.length>5?`<button data-a="more">${U.all?'Ver menos':'Ver todos ('+L.length+')'}</button>`:'')+`</div>`}
 const ajustes=()=>`<div class="c"><h2>Tu moneda</h2>${fxF()}</div>
 <div class="c"><h2>Avisos</h2>${I('set.thr','Avísame cuando a mi plan le queden estos días','n','data-i="1"')}<button data-a="notif">Activar avisos</button> <small class="m">Solo funcionan con la app abierta.</small></div>
-<div class="c"><h2>Renovación</h2><label><input type="checkbox" data-p="set.cred" ${S.set.cred?'checked':''}>Cuando renuevo el mismo plan, la plataforma me descuenta lo que pagué por él</label><small>Déjalo sin marcar si al renovar pagas el precio completo.</small></div>
 <div class="c"><h2>Plan activo y saldo</h2>${actF()}${walF()}<button data-a="wiz">Configurar paso a paso</button></div>
-<div class="c"><h2>Copia de seguridad</h2><p class="m">Tus datos viven solo en este navegador. Si borras los datos del navegador los pierdes: guarda una copia seguido.</p><button class="p" data-a="exp">Guardar copia (archivo .json)</button><label>Cargar una copia o un archivo de planes<input type="file" accept=".json,application/json" data-f="1"></label></div>
-<div class="c"><h2>Compartir con otra persona</h2><p class="m">Basta con pasarle esta página: los planes de MoonCaptcha ya vienen incluidos y la app le pedirá elegir su plan y sus días. Si cambiaste precios o agregaste planes, pásale también este archivo: solo lleva la lista de planes, nada de tu saldo, retiros ni plan.</p><button data-a="share">Descargar planes para compartir</button></div>
-<div class="c"><h2>Empezar de nuevo</h2><button data-a="fresh">Empezar de cero (antes guarda una copia)</button> <button class="d" data-a="wipe">Borrar todos mis datos</button></div>`;
-const V=[inicio,hist,planes,ajustes];
+<div class="c"><h2>Copia de seguridad</h2><p class="m">Tus datos viven solo en este navegador. Si quieres, guarda una copia en un archivo para tenerlos aparte.</p><button class="p" data-a="exp">Guardar copia (archivo .json)</button></div>
+<div class="c"><h2>Compartir la app</h2><p class="m">Pásale este enlace a quien quiera usarla. Cada persona ve solo sus propios datos.</p><p class="n" style="word-break:break-all">${LINK}</p><button class="p" data-a="link">Compartir enlace</button></div>
+<div class="c"><h2>Empezar de nuevo</h2><p class="m">Borra tu plan, tu saldo y tus movimientos de este dispositivo y vuelve al asistente inicial.</p><button class="d" data-a="fresh">Empezar de nuevo</button></div>`;
+const ayuda=()=>`<div class="c"><h2>Cómo usar la app</h2><ol class="gd">
+<li><b>Mi plan:</b> ves tu plan, cuánto llevas generado y cuándo vence. Si hace falta ahorrar para renovar o subir, aquí te avisa desde qué día.</li>
+<li><b>Mi saldo:</b> sube solo cada día con tu ganancia diaria. Si metes dinero, escribe el monto y pulsa <b>+ Agregar</b>. Si en la plataforma ves otro saldo, corrígelo en <b>Editar mi plan y saldo inicial</b>.</li>
+<li><b>Retiros:</b> cada vez que saques dinero, escribe cuánto y pulsa <b>Retiré</b>. Así sabes cuánto has sacado y en qué lo usaste.</li>
+<li><b>Meta de ahorro:</b> elige si quieres renovar o subir de plan y la app te dice cuánto te falta.</li>
+<li><b>Planes:</b> renovar tu plan cuesta su precio completo. Al subir de plan, la plataforma te descuenta un crédito por tu plan actual; la app lo estima, y si la plataforma te muestra otro costo puedes escribirlo en la Meta de ahorro. Si elegiste mal tu plan, puedes corregirlo ahí.</li>
+<li><b>Ajustes:</b> tu moneda, los avisos, tu plan y saldo, el enlace para compartir la app y empezar de nuevo.</li>
+</ol><p class="m">Tus datos se guardan solo en este navegador. Si cambias de móvil, configura tu plan otra vez con el asistente.</p><button data-a="wiz">Configurar mi plan paso a paso</button></div>`;
+const V=[inicio,hist,planes,ajustes,ayuda];
 // Selector que identifica un control para devolverle el foco después de redibujar
 const keyOf=el=>!el||!el.dataset?'':el.dataset.p?`[data-p="${el.dataset.p}"]`:el.dataset.a?`[data-a="${el.dataset.a}"]`+(el.dataset.v!=null?`[data-v="${el.dataset.v}"]`:''):'';
 function draw(){const k=keyOf(document.activeElement);draw.busy=true;
+ const lt=S.set.th==='lt';document.documentElement.classList.toggle('lt',lt);$('thb').textContent=lt?'🌙 Oscuro':'☀️ Claro';$('thb').setAttribute('aria-label',lt?'Cambiar a tema oscuro':'Cambiar a tema claro');
  try{$('nv').innerHTML=T.map((t,i)=>`<button class="${U.tab===i?'on':''}" data-a="tab" data-v="${i}">${t}</button>`).join('');$('ap').innerHTML=V[U.tab]()}finally{draw.busy=false}
  // Al reemplazar el HTML se pierde el foco (molesto con teclado y lector de pantalla): lo restauramos
  if(k){const n=document.querySelector(k);if(n)n.focus({preventScroll:true})}
@@ -201,7 +206,7 @@ function draw(){const k=keyOf(document.activeElement);draw.busy=true;
 // ===== Acciones =====
 function dl(n,x,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function toast(m){const e=$('tt');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)}
-function notify(){const l=left();if(!S.done||!ok()||l<1||l>S.set.thr||!('Notification' in window)||Notification.permission!=='granted'||S.nt===today())return;S.nt=today();save();try{new Notification('USDT Plan Tracker',{body:remind()})}catch(e){}}
+function notify(){const l=left();if(!S.done||!ok()||l<1||l>S.set.thr||!('Notification' in window)||Notification.permission!=='granted'||S.nt===today())return;S.nt=today();save();try{new Notification('MoonTracker',{body:remind()})}catch(e){}}
 const A={
  tab:v=>U.tab=+v,
  add(){const v=U.amt||0;if(v<=0)return toast('Escribe cuánto vas a agregar');S.tx.push({id:uid(),type:'aporte',amt:v,date:today(),ts:Date.now(),note:'',ref:'',st:'paid'});U.amt=0;toast('Saldo agregado')},
@@ -211,26 +216,19 @@ const A={
   if(own>0)S.tx.push({id:uid(),type:'aporte',amt:own,date:today(),ts:t0,note:'Para comprar '+q.name,ref:'',st:'paid'});
   S.tx.push({id:uid(),type:'compra',amt:g.tot,date:today(),ts:t0,note:q.name,ref:'',st:'paid'});
   S.wal={amt:R(b+own-g.tot),date:today(),ts:t0+1};Object.assign(S.act,{pid:q.id,name:q.name,price:q.price,daily:q.daily,left:q.days,at:today()});S.set.goal='';S.set.est=0;U.tab=0;toast('Compra registrada. Este es ahora tu plan')},
+ pick(v){const q=S.plans[+v];if(!q)return;Object.assign(S.act,{pid:q.id,name:q.name,price:q.price,daily:q.daily});if(!(S.set.inv0>0))S.set.inv0=q.price;U.step=2},
+ bkno:()=>S.set.bkOff=true,
+ theme:()=>S.set.th=S.set.th==='lt'?'':'lt',
  more:()=>U.all=!U.all,
  flt(v){U.f=v||"";U.all=false},
- mine(v){const q=S.plans[+v];if(!q)return;if(down(q))return toast('No puedes bajar de plan: solo renovar o subir');Object.assign(S.act,{pid:q.id,name:q.name,price:q.price,daily:q.daily});if(!(S.set.inv0>0))S.set.inv0=q.price;U.tab=0;U.op.mine=true;toast('Listo: escribe tus días restantes en "Editar mi plan"')},
- cat(){catPlans().forEach(q=>{if(!S.plans.some(x=>x.name===q.name))S.plans.push(q)});S.plans.sort(byPrice);toast('Planes de MoonCaptcha cargados. Revisa que coincidan con la plataforma')},
- addPlan:()=>S.plans.push({id:uid(),name:'',price:0,daily:0,days:180}),
- delPlan(v){const q=S.plans[+v];if(!q)return;const mine=q.id===S.act.pid;
-  if(!confirm(`¿Eliminar el plan ${q.name||'(sin nombre)'}?`+(mine?'\nEs tu plan activo: tus datos del plan activo se mantienen, pero ya no estará en el catálogo.':'')))return;
-  if(S.set.goal===q.id){S.set.goal='';S.set.est=0}S.plans.splice(+v,1)},
- demo(){if(S.plans.length&&!confirm('Esto reemplaza tus planes y tu plan activo. ¿Continuar?'))return;const d=today();S.plans=[{id:'e1',name:'Lunar Pro',price:480,daily:13.71,days:180},{id:'e2',name:'Plan de ejemplo 2',price:1000,daily:29,days:180}];S.act={pid:'e1',name:'Lunar Pro',price:480,daily:12.49,left:155,at:d};S.wal={amt:100,date:d,ts:Date.now()};if(!S.fx.rate)S.fx={rate:60,date:d};toast('Datos de ejemplo cargados; puedes editarlos')},
+ mine(v){const q=S.plans[+v];if(!q)return;if(down(q)&&!confirm(`¿Tu plan es ${q.name}? Usa esto solo para corregir si elegiste mal tu plan.`))return;Object.assign(S.act,{pid:q.id,name:q.name,price:q.price,daily:q.daily});if(!(S.set.inv0>0))S.set.inv0=q.price;U.tab=0;U.op.mine=true;toast('Listo: escribe tus días restantes en "Editar mi plan"')},
  next(){U.step<3?U.step++:(S.done=true)},back:()=>U.step--,skip:()=>S.done=true,wiz(){S.done=false;U.step=0;U.tab=0},
  delTx(v){const t=S.tx[+v];if(!t)return;if(!confirm(`¿Eliminar este movimiento de ${f(t.amt)} USDT del ${t.date}? Tu saldo se recalculará.`))return;S.tx.splice(+v,1)},
  nofx(){S.fx.cur='USDT';toast('Listo: verás todo solo en USDT. Puedes cambiarlo en Ajustes')},
- // Archivo para otra persona: solo el catálogo, sin saldo, movimientos ni plan activo
- share(){if(!S.plans.length)return toast('Primero agrega tus planes');dl('planes-para-compartir.json',JSON.stringify({app:'usdt-plan-tracker',kind:'planes',v:2,plans:S.plans.map(({id,name,price,daily,days})=>({id,name,price,daily,days}))},null,2),'application/json');toast('Archivo de planes descargado')},
- exp(){S.bk=today();dl('usdt-plan-tracker-respaldo-'+today()+'.json',JSON.stringify(S,null,2),'application/json')},
- ics(){const a=addD(today(),Math.max(0,left()-S.set.thr)),c=x=>x.replace(/-/g,'');
-  dl('recordatorio-plan.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//USDT Plan Tracker//ES','BEGIN:VEVENT','UID:'+uid()+'@usdt-tracker','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+c(a),'DTEND;VALUE=DATE:'+c(addD(a,1)),'SUMMARY:Últimos días de tu plan USDT','DESCRIPTION:'+remind().replace(/[,;]/g,m=>'\\'+m),'END:VEVENT','END:VCALENDAR'].join('\r\n'),'text/calendar')},
+ exp(){S.bk=today();dl('moontracker-respaldo-'+today()+'.json',JSON.stringify(S,null,2),'application/json')},
  notif(){if(!('Notification' in window))return toast('Tu navegador no admite avisos');Notification.requestPermission().then(p=>{toast(p==='granted'?'Avisos activados (solo con la app abierta)':'Avisos no permitidos');draw()})},
- fresh(){if(!confirm('Se descargará una copia de tus datos y luego se borrará todo para empezar de cero. ¿Continuar?'))return;A.exp();try{localStorage.removeItem(K)}catch(e){}S=def();U.tab=0;U.step=0;toast('Copia descargada. Empezaste de cero')},
- wipe(){if(confirm('¿Borrar todos tus datos? No se puede deshacer.')){try{localStorage.removeItem(K)}catch(e){}S=def();U.tab=0;U.step=0;toast('Datos borrados')}}
+ link(){const d={title:'MoonTracker',url:LINK};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(LINK).then(()=>toast('Enlace copiado'),()=>toast('Copia el enlace a mano'));else toast('Copia el enlace a mano')},
+ fresh(){if(!confirm('Se borrarán tu plan, tu saldo y tus movimientos de este dispositivo. No se puede deshacer. ¿Empezar de nuevo?'))return;try{localStorage.removeItem(K)}catch(e){}S=def();U={tab:0,step:0,all:false,op:{}};toast('Listo: empieza de nuevo')}
 };
 // Si el botón tomara el foco, el campo que estás escribiendo dispararía "change" y redibujaría
 // la pantalla antes de que llegue el clic: el clic se perdía. Evitamos que el botón robe el foco
@@ -240,14 +238,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  const ae=document.activeElement;if(ae&&ae!==b&&ae.dataset&&ae.dataset.p&&ae.value!==ae.defaultValue&&ae.type!=='checkbox'&&ae.tagName==='INPUT'){if(!commit(ae)){save();return draw()}}
  A[b.dataset.a](b.dataset.v);save();draw()});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.dataset.f){const fl=el.files[0];el.value='';if(!fl)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.plans))throw 0;
-   if(o.kind==='planes'){ // archivo compartido: solo trae planes; viene de otra persona, así que se limpia
-    const ps=o.plans.filter(p=>p&&typeof p.name==='string').map(p=>({id:String(p.id||'').replace(/[^\w-]/g,'').slice(0,20)||uid(),name:p.name.slice(0,40),price:Math.max(0,+p.price||0),daily:Math.max(0,+p.daily||0),days:Math.max(1,Math.round(+p.days)||180)}));
-    if(!ps.length)throw 0;
-    if(S.plans.length&&!confirm(`Esto reemplaza tu lista de planes por ${ps.length} planes del archivo. Tu saldo, retiros y plan no cambian. ¿Continuar?`))return;
-    S.plans=ps.sort(byPrice);save();draw();return toast(S.done?'Planes cargados':'Planes cargados. Sigue con "Siguiente"')}
-   if(S.done&&!confirm('Cargar esta copia reemplaza todos los datos que tienes ahora en la app. ¿Continuar?'))return;
-   S=migrate(o);save();draw();toast('Copia de seguridad cargada')}catch(x){toast('Ese archivo no es una copia ni un archivo de planes de esta app')}};r.readAsText(fl);return}
  // Al redibujar, el campo con foco se elimina y Chrome dispara su "change" en ese momento:
  // su valor ya se guardó en el clic, así que se ignora
  if(!el.dataset.p||draw.busy||!el.isConnected)return;commit(el);save();
@@ -267,7 +257,6 @@ function commit(el){const p=el.dataset.p;let v=el.value;
  if(p==='fx.rate')S.fx.date=today();
  if(p==='fx.cur')S.fx.cur=String(v).trim().toUpperCase().slice(0,5);
  if(p==='set.goal')S.set.est=0;
- if(/^plans\.\d+\.price$/.test(p))S.plans.sort(byPrice);
  return true}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.id)U.op[d.dataset.id]=d.open},true);
 draw();
