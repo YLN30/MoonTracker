@@ -95,7 +95,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 // ===== Datos: guardado local con versión de esquema y migración =====
 // fx.cur: moneda local que eligió la persona (código libre: DOP, MXN, EUR…); 'USDT' = no usa otra moneda
 // Catálogo de MoonCaptcha incluido en la página: cada usuario nuevo empieza con él y puede editarlo
-const CAT=[['Mini',30,.86],['Starter',60,1.71],['Comet',90,2.57],['Orbit',120,3.43],['Pulsar',180,5.14],['Nova',240,6.86],['Aurora',350,10],['Lunar Pro',480,13.71],['Eclipse',960,27.43],['Galaxy',1800,51.43],['Quasar',2600,74.29],['Supernova',4800,137.14],['Titan',8000,228.57],['Zenith',10000,285.71]];
+const CAT=[['Mini',30,.86],['Starter',60,1.71],['Comet',90,2.57],['Orbit',120,3.43],['Pulsar',180,5.14],['Nova',240,6.86],['Aurora',350,10],['Lunar Pro',480,13.71],['Solar',700,20],['Eclipse',960,27.43],['Galaxy',1800,51.43],['Quasar',2600,74.29],['Supernova',4800,137.14],['Titan',8000,228.57],['Zenith',10000,285.71]];
 // El catálogo se lee siempre de la página: nadie puede editarlo, solo sus propios datos. Ids fijos por nombre.
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const catPlans=()=>CAT.map(([name,price,daily])=>({id:slug(name),name,price,daily,days:180}));
